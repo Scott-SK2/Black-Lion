@@ -1,4 +1,4 @@
-import type { CollectionConfig, Endpoint, PayloadRequest } from 'payload'
+import type { CollectionConfig, Endpoint, Payload, PayloadRequest } from 'payload'
 
 import { adminOuCommercial, aRole, estAdmin, personne } from '../access'
 import { journaliser, journalApresModification, journalApresSuppression } from '../hooks/journal'
@@ -80,36 +80,45 @@ const exportCsv: Endpoint = {
   },
 }
 
-/** Droits des personnes : export (GET) ou effacement (DELETE) à partir d'un e-mail. */
+/** Toutes les demandes d'une personne, retrouvées par son e-mail (insensible à la casse). */
+export async function demandesDe(payload: Payload, email: string) {
+  const { docs } = await payload.find({
+    collection: 'demandes',
+    where: { email: { equals: email.trim().toLowerCase() } },
+    limit: 1000,
+    depth: 0,
+    sort: '-createdAt',
+  })
+  return docs
+}
+
+/** Efface toutes les demandes d'une personne. Le journal garde le nombre, jamais l'e-mail. */
+export async function effacerPersonne(payload: Payload, email: string): Promise<number> {
+  const { docs } = await payload.delete({
+    collection: 'demandes',
+    where: { email: { equals: email.trim().toLowerCase() } },
+    context: { silencieux: true },
+  })
+  return docs.length
+}
+
+/** Droits des personnes : export (GET) ou effacement (DELETE) à partir d'un e-mail. Administrateur seulement. */
 const donneesPersonne: Endpoint[] = (['get', 'delete'] as const).map((method) => ({
   path: '/personne',
   method,
   handler: async (req: PayloadRequest) => {
     if (!aRole(req, 'admin')) return refuse(req.user ? 403 : 401)
-    const email = String(req.query?.email || '').trim().toLowerCase()
+    const email = String(req.query?.email || '').trim()
     if (!email) return Response.json({ erreur: 'Paramètre email manquant' }, { status: 400 })
-    const where = { email: { equals: email } }
+    const sansCache = { headers: { 'Cache-Control': 'no-store' } }
     if (method === 'get') {
-      const { docs } = await req.payload.find({
-        collection: 'demandes',
-        where,
-        limit: 1000,
-        depth: 0,
-        req,
-        overrideAccess: true,
-      })
-      await journaliser(req, 'export des données d’une personne', `demandes (${docs.length})`)
-      return Response.json({ demandes: docs }, { headers: { 'Cache-Control': 'no-store' } })
+      const demandes = await demandesDe(req.payload, email)
+      await journaliser(req, 'consultation ou export des données d’une personne', `demandes (${demandes.length})`)
+      return Response.json({ demandes }, sansCache)
     }
-    const { docs } = await req.payload.delete({
-      collection: 'demandes',
-      where,
-      req,
-      overrideAccess: true,
-      context: { silencieux: true },
-    })
-    await journaliser(req, 'effacement des données d’une personne', `demandes (${docs.length})`)
-    return Response.json({ supprimees: docs.length })
+    const supprimees = await effacerPersonne(req.payload, email)
+    await journaliser(req, 'effacement des données d’une personne', `demandes (${supprimees})`)
+    return Response.json({ supprimees }, sansCache)
   },
 }))
 

@@ -33,7 +33,7 @@ pnpm dev
 | --- | --- |
 | `pnpm dev` | Serveur de développement |
 | `pnpm typecheck` · `pnpm lint` · `pnpm test:int` | Types, lint, tests d'intégration (base `blp_test`) |
-| `pnpm build` · `pnpm start` | Build et serveur de production |
+| `pnpm build` · `pnpm start` | Build et serveur de production (sur une base créée par les migrations, pas celle de `pnpm dev`) |
 | `pnpm generate:types` | Régénère `src/payload-types.ts` après un changement de modèle |
 | `pnpm migrate:create <nom>` | Crée une migration après un changement de modèle |
 | `pnpm seed` | Contenus de départ (sans effet si des contenus existent) |
@@ -62,8 +62,9 @@ pnpm dev
 - **Publication.** Réservée à l'administrateur, sauf si « Les éditeurs peuvent publier » est coché.
   Un témoignage, un logo ou une réalisation qui nomme un client exige un accord écrit joint.
 - **Demandes.** Enregistrées avant tout envoi d'e-mail, visibles de l'administrateur et du commercial.
-  Export CSV : `/api/demandes/export`. Droits des personnes (administrateur) :
-  `GET` ou `DELETE /api/demandes/personne?email=…`.
+  Export CSV : `/api/demandes/export`.
+- **Droits des personnes.** L'administrateur retrouve, exporte ou efface les demandes d'une personne à partir
+  de son e-mail dans `/admin/donnees-personnelles`. Le journal garde l'action et le nombre, jamais l'e-mail.
 - **Médias.** Réencodés en WebP à l'import, ce qui retire les métadonnées (dont la position GPS).
 
 ## Déploiement
@@ -83,5 +84,4 @@ la sauvegarde dans une base vide, pointer `DATABASE_URL` dessus, redémarrer. À
 - Maquettes desktop et mobile validées par le client, puis ajustement de l'interface.
 - Contenus réels : photos, histoire, réalisations et accords écrits, textes légaux, traductions EN et NL.
 - Services externes au nom du client : hébergement UE, PostgreSQL managé, S3, Brevo (SPF, DKIM, DMARC), Plausible.
-- Écran de back-office pour l'export et l'effacement des données d'une personne (aujourd'hui : API).
 - Mesures Lighthouse, audit d'accessibilité manuel (clavier, lecteur d'écran), test de restauration.

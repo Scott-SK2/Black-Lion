@@ -40,6 +40,13 @@ export default buildConfig({
     importMap: { baseDir: path.resolve(dirname) },
     meta: { titleSuffix: ' · Black Lion Prod', robots: 'noindex, nofollow' },
     dateFormat: 'dd/MM/yyyy HH:mm',
+    components: {
+      afterNavLinks: ['/cms/vues/LienDonnees'],
+      afterDashboard: ['/cms/vues/LienDonnees#RaccourciDonnees'],
+      views: {
+        donneesPersonnelles: { Component: '/cms/vues/DonneesPersonnelles', path: '/donnees-personnelles' },
+      },
+    },
   },
   i18n: { supportedLanguages: { fr, en, nl }, fallbackLanguage: 'fr' },
   localization: {

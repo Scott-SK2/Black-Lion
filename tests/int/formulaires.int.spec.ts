@@ -1,6 +1,7 @@
 import type { Payload } from 'payload'
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { demandesDe, effacerPersonne } from '@/cms/collections/Demandes'
 import { envoyerEmailsDemande, NOUVELLES_TENTATIVES } from '@/cms/jobs/emails'
 import { purger } from '@/cms/jobs/purge'
 import { creerJeton } from '@/lib/formulaires/antispam'
@@ -175,5 +176,22 @@ describe('conservation des données', () => {
     dansTreizeMois.setMonth(dansTreizeMois.getMonth() + 13)
     expect(await purger(payload, dansTreizeMois)).toBe(1)
     expect(await compter()).toBe(0)
+  })
+})
+
+describe('droits des personnes', () => {
+  it('R18 — retrouve puis efface toutes les demandes d’une personne, sans toucher aux autres', async () => {
+    await traiterFormulaire(payload, 'devis', devisValide(), '10.0.0.1')
+    await traiterFormulaire(payload, 'devis', devisValide(), '10.0.0.2')
+    await traiterFormulaire(payload, 'devis', devisValide({ email: 'autre@example.com' }), '10.0.0.3')
+
+    expect(await demandesDe(payload, ' CAMILLE@example.com ')).toHaveLength(2)
+    expect(await effacerPersonne(payload, 'Camille@Example.com')).toBe(2)
+    expect(await demandesDe(payload, 'camille@example.com')).toHaveLength(0)
+    expect(await demandesDe(payload, 'autre@example.com')).toHaveLength(1)
+
+    // Le journal ne contient jamais l'adresse e-mail.
+    const journal = await payload.find({ collection: 'journal', limit: 200 })
+    expect(JSON.stringify(journal.docs)).not.toContain('camille@example.com')
   })
 })
