@@ -1,0 +1,301 @@
+@import 'tailwindcss';
+/* Polices hébergées sur le site : aucun appel à Google Fonts. */
+@import '@fontsource/barlow-condensed/latin-600.css';
+@import '@fontsource/barlow-condensed/latin-700.css';
+@import '@fontsource-variable/manrope/wght.css';
+
+/* The Black Standard : sombre, sobre, l'or en accent rare. */
+@theme {
+  --color-noir: #09090b;
+  --color-anthracite: #202023;
+  --color-or: #b69761;
+  --color-or-fonce: #7a5c2e;
+  --color-ivoire: #f3f0ea;
+  --color-erreur: #ff9a8a;
+  --color-erreur-fonce: #a3271a;
+  --font-titre: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+  --font-texte: 'Manrope Variable', Manrope, system-ui, sans-serif;
+  --breakpoint-xs: 22.5rem;
+}
+
+@layer base {
+  html {
+    background: var(--color-noir);
+    color: var(--color-ivoire);
+    font-family: var(--font-texte);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  @media (min-width: 64rem) {
+    html {
+      font-size: 18px;
+    }
+  }
+  body {
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titre);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: 0.005em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  /* Focus toujours visible : or sur fond sombre, or foncé sur fond clair. */
+  :focus-visible {
+    outline: 2px solid var(--color-or);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .clair :focus-visible {
+    outline-color: var(--color-or-fonce);
+  }
+  ::selection {
+    background: var(--color-or);
+    color: var(--color-noir);
+  }
+}
+
+@layer components {
+  .conteneur {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  @media (min-width: 48rem) {
+    .conteneur {
+      padding-inline: 40px;
+    }
+  }
+  @media (min-width: 100rem) {
+    .conteneur {
+      max-width: 1440px;
+    }
+  }
+
+  .h1 {
+    font-size: clamp(2.375rem, 1.2rem + 5.6vw, 4.9rem); /* 38 → 88 px */
+  }
+  .h2 {
+    font-size: clamp(1.9rem, 1.3rem + 2.6vw, 3.1rem);
+  }
+  .h3 {
+    font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.75rem);
+  }
+  .surtitre {
+    font-family: var(--font-texte);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-or);
+  }
+  .clair .surtitre {
+    color: var(--color-or-fonce); /* 5,4:1 sur ivoire */
+  }
+  .filet {
+    display: block;
+    width: 56px;
+    height: 1px;
+    background: var(--color-or);
+  }
+
+  .bouton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 48px;
+    padding: 0.7rem 1.5rem;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    text-align: center;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      transform 0.2s ease;
+    cursor: pointer;
+  }
+  .bouton:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  /* Bouton or : le texte est toujours noir (7,2:1). */
+  .bouton-or {
+    background: var(--color-or);
+    color: var(--color-noir);
+  }
+  .bouton-or:hover:not(:disabled) {
+    background: #c7aa76;
+    transform: translateY(-1px);
+  }
+  .bouton-ligne {
+    border-color: color-mix(in srgb, var(--color-ivoire) 35%, transparent);
+    color: var(--color-ivoire);
+  }
+  .bouton-ligne:hover {
+    border-color: var(--color-or);
+    color: var(--color-or);
+  }
+  .clair .bouton-ligne {
+    border-color: color-mix(in srgb, var(--color-noir) 35%, transparent);
+    color: var(--color-noir);
+  }
+  .clair .bouton-ligne:hover {
+    border-color: var(--color-or-fonce);
+    color: var(--color-or-fonce);
+  }
+
+  .lien {
+    color: var(--color-or);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .lien:hover {
+    color: var(--color-ivoire);
+  }
+  .clair .lien {
+    color: var(--color-or-fonce);
+  }
+  .clair .lien:hover {
+    color: var(--color-noir);
+  }
+
+  .carte {
+    background: var(--color-anthracite);
+    border: 1px solid color-mix(in srgb, var(--color-ivoire) 9%, transparent);
+    border-radius: 4px;
+    transition:
+      border-color 0.25s ease,
+      transform 0.25s ease;
+  }
+  a.carte:hover,
+  .carte:has(a:hover) {
+    border-color: color-mix(in srgb, var(--color-or) 70%, transparent);
+    transform: translateY(-3px);
+  }
+
+  .section {
+    padding-block: clamp(3.5rem, 2rem + 6vw, 7rem);
+  }
+  .clair {
+    background: var(--color-ivoire);
+    color: var(--color-noir);
+  }
+
+  /* Texte riche du CMS */
+  .prose-blp > * + * {
+    margin-top: 1.1em;
+  }
+  .prose-blp h2 {
+    font-size: 1.9rem;
+    margin-top: 2em;
+  }
+  .prose-blp h3 {
+    font-size: 1.4rem;
+    margin-top: 1.6em;
+  }
+  .prose-blp ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  .prose-blp ul li {
+    position: relative;
+    padding-left: 1.4rem;
+  }
+  .prose-blp ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.75em;
+    width: 10px;
+    height: 1px;
+    background: var(--color-or);
+  }
+  .prose-blp ol {
+    list-style: decimal;
+    padding-left: 1.4rem;
+  }
+  .prose-blp a {
+    color: var(--color-or);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .clair .prose-blp a {
+    color: var(--color-or-fonce);
+  }
+
+  /* Formulaires */
+  .champ {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.7rem 0.9rem;
+    background: var(--color-noir);
+    border: 1px solid color-mix(in srgb, var(--color-ivoire) 28%, transparent);
+    border-radius: 3px;
+    color: var(--color-ivoire);
+    font: inherit;
+  }
+  .champ::placeholder {
+    color: color-mix(in srgb, var(--color-ivoire) 55%, transparent);
+  }
+  .champ:hover {
+    border-color: color-mix(in srgb, var(--color-ivoire) 50%, transparent);
+  }
+  .champ:focus-visible {
+    outline: 2px solid var(--color-or);
+    outline-offset: 1px;
+    border-color: var(--color-or);
+  }
+  .champ[aria-invalid='true'] {
+    border-color: var(--color-erreur);
+  }
+  select.champ {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--color-or) 50%),
+      linear-gradient(135deg, var(--color-or) 50%, transparent 50%);
+    background-position:
+      calc(100% - 20px) 50%,
+      calc(100% - 14px) 50%;
+    background-size:
+      6px 6px,
+      6px 6px;
+    background-repeat: no-repeat;
+    padding-right: 2.4rem;
+  }
+
+  .apparition {
+    animation: apparition 0.7s ease both;
+  }
+  @keyframes apparition {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+}
+
+/* Animations coupées si l'utilisateur le demande. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
