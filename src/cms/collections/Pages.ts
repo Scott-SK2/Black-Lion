@@ -34,7 +34,7 @@ export const Pages: CollectionConfig = {
     delete: estAdmin,
   },
   hooks: {
-    beforeChange: [reglesPublication({ champsMedias: ['image', 'galerie', 'video'] })],
+    beforeChange: [reglesPublication({ champsMedias: ['image', 'galerie', 'video', 'videoWebm'] })],
     afterChange: [journalApresModification, revaliderApresModification],
     afterDelete: [journalApresSuppression, revaliderApresSuppression],
   },
@@ -67,6 +67,13 @@ export const Pages: CollectionConfig = {
         condition: siAccueil,
         description: '8 à 12 s, muette, 3 Mo au plus. Jamais chargée sur mobile ni si les animations sont réduites.',
       },
+    },
+    {
+      name: 'videoWebm',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Vidéo du hero, version WebM (facultative)',
+      admin: { condition: siAccueil, description: 'Même extrait en WebM, plus léger. Le MP4 reste la version de secours.' },
     },
     {
       name: 'boutonPrincipal',

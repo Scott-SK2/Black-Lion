@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
@@ -21,8 +22,11 @@ type Props = {
 
 function Logo() {
   return (
-    <span className="font-titre text-[1.55rem] font-bold uppercase leading-none tracking-[0.08em]">
-      Black Lion <span className="text-or">Prod</span>
+    <span className="inline-flex items-center gap-2.5">
+      <Image src="/logo-lion.png" alt="" width={28} height={56} className="h-12 w-auto" unoptimized priority />
+      <span className="font-titre text-[1.55rem] font-bold uppercase leading-none tracking-[0.08em]">
+        Black Lion <span className="text-or">Prod</span>
+      </span>
     </span>
   )
 }

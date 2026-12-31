@@ -85,3 +85,12 @@ la sauvegarde dans une base vide, pointer `DATABASE_URL` dessus, redémarrer. À
 - Contenus réels : photos, histoire, réalisations et accords écrits, textes légaux, traductions EN et NL.
 - Services externes au nom du client : hébergement UE, PostgreSQL managé, S3, Brevo (SPF, DKIM, DMARC), Plausible.
 - Mesures Lighthouse, audit d'accessibilité manuel (clavier, lecteur d'écran), test de restauration.
+
+## Médias et autorisations
+
+- Chaque média du back-office porte une case **Autorisé à la diffusion**, vide par défaut.
+- En production, un média non autorisé n'est ni affiché (un fond sombre le remplace) ni servi par son adresse directe. Hors production, tout reste visible pour préparer les pages.
+- Cochez la case une fois les accords écrits obtenus : personnes reconnaissables, parents des mineurs, auteur du média.
+- `medias-source/manifeste.json` décrit les médias reçus : fichier, emplacement, texte alternatif, crédit, événement, autorisation.
+- Les fichiers ne sont pas dans le dépôt, qui est public. Déposez-les dans `medias-source/`, puis lancez `pnpm medias:importer`. La commande peut être relancée sans créer de doublon et n'écrase jamais une autorisation déjà saisie.
+- La vidéo du hero est un extrait muet de 8 s, en WebM et en MP4, de moins de 3 Mo. Elle n'est chargée ni sur mobile ni quand le visiteur réduit les animations.

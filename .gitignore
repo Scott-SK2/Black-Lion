@@ -51,3 +51,7 @@ node_modules/
 
 # Fichiers téléversés en local
 /accords-prives
+
+# Médias reçus : le dépôt est public, seuls le manifeste et le logo y figurent.
+/medias-source/*
+!/medias-source/manifeste.json

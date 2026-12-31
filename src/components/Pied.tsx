@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 
 import type { Messages } from '@/i18n/messages'
@@ -9,8 +10,11 @@ export function Pied({ t, r, liens }: { t: Messages; r: Reglages; liens: { href:
     <footer className="border-t border-ivoire/10 bg-noir text-[0.9rem] text-ivoire/80">
       <div className="conteneur grid gap-10 py-14 md:grid-cols-12">
         <div className="md:col-span-5">
-          <p className="font-titre text-2xl font-bold uppercase tracking-[0.08em] text-ivoire">
-            Black Lion <span className="text-or">Prod</span>
+          <p className="flex items-center gap-3 font-titre text-2xl font-bold uppercase tracking-[0.08em] text-ivoire">
+            <Image src="/logo-lion.png" alt="" width={36} height={72} className="h-[72px] w-auto" unoptimized />
+            <span>
+              Black Lion <span className="text-or">Prod</span>
+            </span>
           </p>
           <h2 className="sr-only">{t.pied.legal}</h2>
           <div className="mt-4 space-y-1">

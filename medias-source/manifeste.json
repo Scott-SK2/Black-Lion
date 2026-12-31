@@ -1,0 +1,105 @@
+{
+  "_lisezmoi": "Un média par ligne. « autorise » reste à false tant que les accords écrits manquent (personnes reconnaissables, parents des mineurs, auteur). Les fichiers eux-mêmes ne sont pas dans le dépôt, qui est public : déposez-les dans ce dossier, puis lancez « pnpm medias:importer ».",
+  "medias": [
+    {
+      "fichier": "hero-01.jpg",
+      "emplacement": "accueil.image",
+      "alt": "Un artiste de dos sur scène, face à une salle pleine éclairée par les téléphones du public.",
+      "credit": "",
+      "evenement": "Showcase au Bloody Louis, Bruxelles, décembre 2016",
+      "origine": "Image tirée de la vidéo publiée sur Facebook. Auteur à vérifier.",
+      "personnesReconnaissables": true,
+      "autorise": false
+    },
+    {
+      "fichier": "video-hero-01.mp4",
+      "emplacement": "accueil.video",
+      "alt": "Vidéo d'ambiance sans son : un artiste sur scène face au public.",
+      "credit": "",
+      "evenement": "Showcase au Bloody Louis, Bruxelles, décembre 2016",
+      "origine": "Extrait de 8 s (2:38 à 2:46) de la vidéo publiée sur Facebook, son retiré. Auteur à vérifier.",
+      "personnesReconnaissables": true,
+      "autorise": false
+    },
+    {
+      "fichier": "video-hero-01.webm",
+      "emplacement": "accueil.videoWebm",
+      "alt": "Vidéo d'ambiance sans son : un artiste sur scène face au public.",
+      "credit": "",
+      "evenement": "Showcase au Bloody Louis, Bruxelles, décembre 2016",
+      "origine": "Même extrait, en WebM.",
+      "personnesReconnaissables": true,
+      "autorise": false
+    },
+    {
+      "fichier": "concerts-festivals-01.jpg",
+      "emplacement": "expertise:evenementiel",
+      "alt": "Une scène entourée par la foule dans une salle de concert, sous des faisceaux de lumière verte.",
+      "credit": "",
+      "evenement": "Showcase au Mirano, Bruxelles, octobre 2016",
+      "origine": "Facebook. Auteur non indiqué, à vérifier.",
+      "personnesReconnaissables": true,
+      "autorise": false
+    },
+    {
+      "fichier": "evenements-prives-01.jpg",
+      "emplacement": "expertise:evenements-prives",
+      "alt": "Une salle de réception vide, éclairée en rose et bleu, avant l'arrivée des invités.",
+      "credit": "",
+      "evenement": "Mirano, Bruxelles, août 2016",
+      "origine": "Facebook. Auteur non indiqué, à vérifier. Visuel provisoire.",
+      "personnesReconnaissables": false,
+      "autorise": false
+    },
+    {
+      "fichier": "concerts-festivals-02.jpg",
+      "emplacement": "accueil.galerie",
+      "alt": "Le public rassemblé au pied de la scène dans une salle de concert.",
+      "credit": "",
+      "evenement": "Showcase au Mirano, Bruxelles, octobre 2016",
+      "origine": "Facebook. Auteur non indiqué, à vérifier.",
+      "personnesReconnaissables": true,
+      "autorise": false
+    },
+    {
+      "fichier": "evenements-prives-02.jpg",
+      "emplacement": "accueil.galerie",
+      "alt": "Un bar éclairé par des chandeliers dans une salle sombre.",
+      "credit": "",
+      "evenement": "Mirano, Bruxelles, août 2016",
+      "origine": "Facebook. Auteur non indiqué, à vérifier.",
+      "personnesReconnaissables": true,
+      "autorise": false
+    },
+    {
+      "fichier": "galerie-05.jpg",
+      "emplacement": "accueil.galerie",
+      "alt": "Une salle vue d'en haut, avec son bar et ses structures lumineuses, avant l'ouverture.",
+      "credit": "",
+      "evenement": "Mirano, Bruxelles, 2016",
+      "origine": "Facebook. Auteur non indiqué, à vérifier.",
+      "personnesReconnaissables": false,
+      "autorise": false
+    },
+    {
+      "fichier": "galerie-06.jpg",
+      "emplacement": "accueil.galerie",
+      "alt": "La régie et la salle vues depuis le balcon, sous une lumière violette.",
+      "credit": "",
+      "evenement": "Mirano, Bruxelles, 2016",
+      "origine": "Facebook. Auteur non indiqué, à vérifier.",
+      "personnesReconnaissables": false,
+      "autorise": false
+    },
+    {
+      "fichier": "realisation-alonzo-mirano-01.jpg",
+      "emplacement": "",
+      "alt": "Un artiste chante au micro, le bras levé, au milieu du public.",
+      "credit": "",
+      "evenement": "Showcase au Mirano, Bruxelles, octobre 2016",
+      "origine": "Facebook. Auteur non indiqué. En attente : rôle de Black Lion Prod sur cet événement à confirmer.",
+      "personnesReconnaissables": true,
+      "autorise": false
+    }
+  ]
+}

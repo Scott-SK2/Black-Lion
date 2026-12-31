@@ -6,7 +6,13 @@ import { useEffect, useRef, useState } from 'react'
  * Vidéo du hero : chargée après l'image fixe, jamais sur mobile,
  * jamais si l'utilisateur réduit les animations. Muette, avec bouton pause.
  */
-export function VideoHero({ src, textes }: { src: string; textes: { pause: string; lecture: string } }) {
+export function VideoHero({
+  sources,
+  textes,
+}: {
+  sources: { url: string; type: string }[]
+  textes: { pause: string; lecture: string }
+}) {
   const video = useRef<HTMLVideoElement>(null)
   const [active, setActive] = useState(false)
   const [enPause, setEnPause] = useState(false)
@@ -26,7 +32,6 @@ export function VideoHero({ src, textes }: { src: string; textes: { pause: strin
     <>
       <video
         ref={video}
-        src={src}
         autoPlay
         muted
         loop
@@ -34,8 +39,12 @@ export function VideoHero({ src, textes }: { src: string; textes: { pause: strin
         preload="auto"
         aria-hidden
         tabIndex={-1}
-        className="apparition absolute inset-0 h-full w-full object-cover object-right"
-      />
+        className="apparition absolute inset-0 -z-20 h-full w-full object-cover object-right"
+      >
+        {sources.map((s) => (
+          <source key={s.url} src={s.url} type={s.type} />
+        ))}
+      </video>
       <button
         type="button"
         className="bouton bouton-ligne absolute bottom-5 right-5 z-10 bg-noir/60"

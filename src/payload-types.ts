@@ -218,7 +218,12 @@ export interface Media {
    * Décrit l’image pour les lecteurs d’écran. Sans lui, la publication est bloquée.
    */
   alt?: string | null;
+  /**
+   * À cocher une fois les accords écrits obtenus : personnes reconnaissables, parents des mineurs, auteur du média. Tant que la case est vide, le site public affiche un fond sombre à la place.
+   */
+  autorise?: boolean | null;
   credit?: string | null;
+  evenement?: string | null;
   licence?: string | null;
   /**
    * Passé cette date, le média n’est plus affiché et bloque la publication.
@@ -386,6 +391,10 @@ export interface Page {
    * 8 à 12 s, muette, 3 Mo au plus. Jamais chargée sur mobile ni si les animations sont réduites.
    */
   video?: (number | null) | Media;
+  /**
+   * Même extrait en WebM, plus léger. Le MP4 reste la version de secours.
+   */
+  videoWebm?: (number | null) | Media;
   boutonPrincipal?: string | null;
   aPropos?: {
     titre?: string | null;
@@ -827,6 +836,7 @@ export interface PagesSelect<T extends boolean = true> {
   corps?: T;
   image?: T;
   video?: T;
+  videoWebm?: T;
   boutonPrincipal?: T;
   aPropos?:
     | T
@@ -861,7 +871,9 @@ export interface PagesSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  autorise?: T;
   credit?: T;
+  evenement?: T;
   licence?: T;
   droitsFin?: T;
   updatedAt?: T;
