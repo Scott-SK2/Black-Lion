@@ -319,6 +319,8 @@ export type Page = {
   image?: Image
   /** Sources de la vidéo du hero, la plus légère en premier. */
   videos: { url: string; type: string }[]
+  /** Version allégée, seule chargée sur mobile. */
+  videoMobile?: { url: string; type: string }
   boutonPrincipal?: string
   aPropos: { titre?: string; texte?: string; image?: Image }
   approche: { titre: string; texte: string }[]
@@ -342,17 +344,17 @@ export const trouverPage = cache(async (locale: Locale, cle: string): Promise<Pa
   const d = docs[0] as unknown as Record<string, any> | undefined
   const titre = d && tr<string>(d.titre, locale)
   if (!d || !titre) return undefined
-  const videos = [d.videoWebm, d.video]
+  const [videoMobile, ...videos] = [d.videoMobile, d.videoWebm, d.video]
     .map((v) => ({ media: image({ ...(v ?? {}), alt: { fr: 'vidéo' } }, locale), type: v?.mimeType as string }))
-    .filter((v) => v.media?.video)
-    .map((v) => ({ url: v.media!.url, type: v.type }))
+    .map((v) => (v.media?.video ? { url: v.media.url, type: v.type } : undefined))
   return {
     cle,
     titre,
     chapeau: tr<string>(d.chapeau, locale),
     corps: richeNonVide(tr<SerializedEditorState>(d.corps, locale)),
     image: image(d.image, locale),
-    videos,
+    videos: videos.filter((v) => v !== undefined),
+    videoMobile,
     boutonPrincipal: tr<string>(d.boutonPrincipal, locale),
     aPropos: {
       titre: tr<string>(d.aPropos?.titre, locale),

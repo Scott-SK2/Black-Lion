@@ -24,7 +24,7 @@ function Logo() {
   return (
     <span className="inline-flex items-center gap-2.5">
       <Image src="/logo-lion.png" alt="" width={28} height={56} className="h-12 w-auto" unoptimized priority />
-      <span className="font-titre text-[1.55rem] font-bold uppercase leading-none tracking-[0.08em]">
+      <span className="whitespace-nowrap font-titre text-[1.3rem] font-bold uppercase leading-none tracking-[0.08em] sm:text-[1.55rem]">
         Black Lion <span className="text-or">Prod</span>
       </span>
     </span>
@@ -114,7 +114,7 @@ export function Entete({ locale, langues, accueil, liens, devis, textes }: Props
           aria-controls="menu-mobile"
           onClick={() => setOuvert((v) => !v)}
         >
-          <span>{ouvert ? textes.fermer : textes.menu}</span>
+          <span className="sr-only sm:not-sr-only">{ouvert ? textes.fermer : textes.menu}</span>
           <span aria-hidden className="relative block h-3 w-5">
             <span className={`absolute left-0 h-px w-5 bg-or transition-transform ${ouvert ? 'top-1.5 rotate-45' : 'top-0'}`} />
             <span className={`absolute left-0 h-px w-5 bg-or transition-transform ${ouvert ? 'top-1.5 -rotate-45' : 'top-3'}`} />

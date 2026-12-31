@@ -62,6 +62,7 @@ if (accueil) {
       image: pour('accueil.image')[0],
       video: pour('accueil.video')[0],
       videoWebm: pour('accueil.videoWebm')[0],
+      videoMobile: pour('accueil.videoMobile')[0],
       galerie: pour('accueil.galerie'),
     },
   })

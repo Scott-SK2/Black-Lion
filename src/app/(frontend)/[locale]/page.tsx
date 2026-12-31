@@ -77,7 +77,7 @@ export default async function Accueil({ params }: Props) {
         ) : (
           <FondSobre className="absolute inset-0 -z-20" />
         )}
-        {page.videos.length > 0 && <VideoHero sources={page.videos} textes={{ pause: t.accueil.pause, lecture: t.accueil.lecture }} />}
+        {(page.videos.length > 0 || page.videoMobile) && <VideoHero sources={page.videos} mobile={page.videoMobile} textes={{ pause: t.accueil.pause, lecture: t.accueil.lecture }} />}
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-noir via-noir/70 to-noir/20 md:bg-gradient-to-r md:from-noir md:via-noir/75 md:to-transparent" />
         <div className="conteneur apparition relative py-10 md:py-24">
           <p className="surtitre mb-5">Black Lion Prod</p>

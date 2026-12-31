@@ -34,7 +34,7 @@ export const Pages: CollectionConfig = {
     delete: estAdmin,
   },
   hooks: {
-    beforeChange: [reglesPublication({ champsMedias: ['image', 'galerie', 'video', 'videoWebm'] })],
+    beforeChange: [reglesPublication({ champsMedias: ['image', 'galerie', 'video', 'videoWebm', 'videoMobile'] })],
     afterChange: [journalApresModification, revaliderApresModification],
     afterDelete: [journalApresSuppression, revaliderApresSuppression],
   },
@@ -65,7 +65,7 @@ export const Pages: CollectionConfig = {
       label: 'Vidéo du hero (facultative)',
       admin: {
         condition: siAccueil,
-        description: '8 à 12 s, muette, 3 Mo au plus. Jamais chargée sur mobile ni si les animations sont réduites.',
+        description: '8 à 12 s, muette, 3 Mo au plus. Chargée sur grand écran seulement, jamais si les animations sont réduites.',
       },
     },
     {
@@ -74,6 +74,13 @@ export const Pages: CollectionConfig = {
       relationTo: 'media',
       label: 'Vidéo du hero, version WebM (facultative)',
       admin: { condition: siAccueil, description: 'Même extrait en WebM, plus léger. Le MP4 reste la version de secours.' },
+    },
+    {
+      name: 'videoMobile',
+      type: 'upload',
+      relationTo: 'media',
+      label: 'Vidéo du hero pour mobile (facultative)',
+      admin: { condition: siAccueil, description: 'Version verticale et légère (moins de 1 Mo), seule chargée sur téléphone. Sans elle, le téléphone affiche l’image fixe.' },
     },
     {
       name: 'boutonPrincipal',

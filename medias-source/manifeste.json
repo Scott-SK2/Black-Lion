@@ -32,6 +32,16 @@
       "autorise": true
     },
     {
+      "fichier": "video-hero-mobile-01.mp4",
+      "emplacement": "accueil.videoMobile",
+      "alt": "Vidéo d'ambiance sans son : un artiste sur scène face au public.",
+      "credit": "",
+      "evenement": "Showcase au Bloody Louis, Bruxelles, décembre 2016",
+      "origine": "Même extrait, recadré en vertical et allégé pour mobile (576 × 720, 0,7 Mo).",
+      "personnesReconnaissables": true,
+      "autorise": true
+    },
+    {
       "fichier": "concerts-festivals-01.jpg",
       "emplacement": "expertise:evenementiel",
       "alt": "Une scène entourée par la foule dans une salle de concert, sous des faisceaux de lumière verte.",

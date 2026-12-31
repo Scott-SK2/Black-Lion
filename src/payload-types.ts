@@ -388,13 +388,17 @@ export interface Page {
    */
   image?: (number | null) | Media;
   /**
-   * 8 à 12 s, muette, 3 Mo au plus. Jamais chargée sur mobile ni si les animations sont réduites.
+   * 8 à 12 s, muette, 3 Mo au plus. Chargée sur grand écran seulement, jamais si les animations sont réduites.
    */
   video?: (number | null) | Media;
   /**
    * Même extrait en WebM, plus léger. Le MP4 reste la version de secours.
    */
   videoWebm?: (number | null) | Media;
+  /**
+   * Version verticale et légère (moins de 1 Mo), seule chargée sur téléphone. Sans elle, le téléphone affiche l’image fixe.
+   */
+  videoMobile?: (number | null) | Media;
   boutonPrincipal?: string | null;
   aPropos?: {
     titre?: string | null;
@@ -837,6 +841,7 @@ export interface PagesSelect<T extends boolean = true> {
   image?: T;
   video?: T;
   videoWebm?: T;
+  videoMobile?: T;
   boutonPrincipal?: T;
   aPropos?:
     | T

@@ -93,4 +93,4 @@ la sauvegarde dans une base vide, pointer `DATABASE_URL` dessus, redémarrer. À
 - Cochez la case une fois les accords écrits obtenus : personnes reconnaissables, parents des mineurs, auteur du média.
 - `medias-source/manifeste.json` décrit les médias reçus : fichier, emplacement, texte alternatif, crédit, événement, autorisation.
 - Les fichiers ne sont pas dans le dépôt, qui est public. Déposez-les dans `medias-source/`, puis lancez `pnpm medias:importer`. La commande peut être relancée sans créer de doublon et n'écrase jamais une autorisation déjà saisie.
-- La vidéo du hero est un extrait muet de 8 s, en WebM et en MP4, de moins de 3 Mo. Elle n'est chargée ni sur mobile ni quand le visiteur réduit les animations.
+- La vidéo du hero est un extrait muet de 8 s, en WebM et en MP4, de moins de 3 Mo. Sur mobile, seule une version verticale allégée (0,7 Mo) est chargée, à la demande du client et en écart au cahier des charges. Aucune vidéo n'est chargée quand le visiteur réduit les animations.
