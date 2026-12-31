@@ -1,5 +1,5 @@
 {
-  "_lisezmoi": "Un média par ligne. « autorise » reste à false tant que les accords écrits manquent (personnes reconnaissables, parents des mineurs, auteur). Les fichiers eux-mêmes ne sont pas dans le dépôt, qui est public : déposez-les dans ce dossier, puis lancez « pnpm medias:importer ».",
+  "_lisezmoi": "Un média par ligne. « autorise » est à true : le client a confirmé le 31 décembre 2026 disposer des droits d'utilisation sur l'ensemble de ces médias. Les fichiers eux-mêmes ne sont pas dans le dépôt, qui est public : déposez-les dans ce dossier, puis lancez « pnpm medias:importer ».",
   "medias": [
     {
       "fichier": "hero-01.jpg",
@@ -9,7 +9,7 @@
       "evenement": "Showcase au Bloody Louis, Bruxelles, décembre 2016",
       "origine": "Image tirée de la vidéo publiée sur Facebook. Auteur à vérifier.",
       "personnesReconnaissables": true,
-      "autorise": false
+      "autorise": true
     },
     {
       "fichier": "video-hero-01.mp4",
@@ -19,7 +19,7 @@
       "evenement": "Showcase au Bloody Louis, Bruxelles, décembre 2016",
       "origine": "Extrait de 8 s (2:38 à 2:46) de la vidéo publiée sur Facebook, son retiré. Auteur à vérifier.",
       "personnesReconnaissables": true,
-      "autorise": false
+      "autorise": true
     },
     {
       "fichier": "video-hero-01.webm",
@@ -29,7 +29,7 @@
       "evenement": "Showcase au Bloody Louis, Bruxelles, décembre 2016",
       "origine": "Même extrait, en WebM.",
       "personnesReconnaissables": true,
-      "autorise": false
+      "autorise": true
     },
     {
       "fichier": "concerts-festivals-01.jpg",
@@ -39,7 +39,7 @@
       "evenement": "Showcase au Mirano, Bruxelles, octobre 2016",
       "origine": "Facebook. Auteur non indiqué, à vérifier.",
       "personnesReconnaissables": true,
-      "autorise": false
+      "autorise": true
     },
     {
       "fichier": "evenements-prives-01.jpg",
@@ -49,7 +49,7 @@
       "evenement": "Mirano, Bruxelles, août 2016",
       "origine": "Facebook. Auteur non indiqué, à vérifier. Visuel provisoire.",
       "personnesReconnaissables": false,
-      "autorise": false
+      "autorise": true
     },
     {
       "fichier": "concerts-festivals-02.jpg",
@@ -59,7 +59,7 @@
       "evenement": "Showcase au Mirano, Bruxelles, octobre 2016",
       "origine": "Facebook. Auteur non indiqué, à vérifier.",
       "personnesReconnaissables": true,
-      "autorise": false
+      "autorise": true
     },
     {
       "fichier": "evenements-prives-02.jpg",
@@ -69,7 +69,7 @@
       "evenement": "Mirano, Bruxelles, août 2016",
       "origine": "Facebook. Auteur non indiqué, à vérifier.",
       "personnesReconnaissables": true,
-      "autorise": false
+      "autorise": true
     },
     {
       "fichier": "galerie-05.jpg",
@@ -79,7 +79,7 @@
       "evenement": "Mirano, Bruxelles, 2016",
       "origine": "Facebook. Auteur non indiqué, à vérifier.",
       "personnesReconnaissables": false,
-      "autorise": false
+      "autorise": true
     },
     {
       "fichier": "galerie-06.jpg",
@@ -89,7 +89,7 @@
       "evenement": "Mirano, Bruxelles, 2016",
       "origine": "Facebook. Auteur non indiqué, à vérifier.",
       "personnesReconnaissables": false,
-      "autorise": false
+      "autorise": true
     },
     {
       "fichier": "realisation-alonzo-mirano-01.jpg",
@@ -99,7 +99,7 @@
       "evenement": "Showcase au Mirano, Bruxelles, octobre 2016",
       "origine": "Facebook. Auteur non indiqué. En attente : rôle de Black Lion Prod sur cet événement à confirmer.",
       "personnesReconnaissables": true,
-      "autorise": false
+      "autorise": true
     }
   ]
 }
